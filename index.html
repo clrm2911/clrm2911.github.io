@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>César Roa, DevOps and backend</title>
-<meta name="claude:search" content="One-page developer portfolio for a systems engineering student looking for DevOps, cloud and backend internships. It opens on a blue band with a network topology diagram of a nine-server Linux lab, then lists projects with links to their code, the tech stack, education and contact links. Similar to a personal website or online CV.">
+<meta name="claude:search" content="One-page developer portfolio for a systems engineering student looking for DevOps, cloud and backend internships. It opens on a blue band with a network topology diagram of a nine-server Linux lab, then lists projects with links to their code, education and contact links. Similar to a personal website or online CV.">
 <meta name="description" content="César Roa, Systems and Computer Engineering student at Universidad del Norte. Linux automation with Ansible, Docker and GitHub Actions, backend with NestJS, and data pipelines. Open to 2027 DevOps, cloud and backend internships.">
 <meta property="og:title" content="César Roa, DevOps and backend">
 <meta property="og:description" content="Linux automation, backend and data projects. Open to 2027 internships.">
@@ -108,12 +108,7 @@ section:first-of-type{border-top:0}
 .more p{font-size:16px;color:var(--muted)}
 .subhead{font-size:20px;font-weight:700;margin:64px 0 0}
 
-.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.next p{color:var(--muted)}
 
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.skills ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.skills li{border:1px solid var(--rule);border-radius:4px;padding:4px 10px;font-size:15px;font-weight:500}
 
 .edu{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px}
 .edu .school{font-size:24px;font-weight:700;margin:0 0 4px}
@@ -132,8 +127,7 @@ footer p{margin:0;max-width:none}
 @media (max-width:900px){
   .hero,.about,.project,.edu{grid-template-columns:minmax(0,1fr)}
   .hero{gap:36px;padding-bottom:56px}
-  .more,.skills{grid-template-columns:minmax(0,1fr)}
-  .next{grid-template-columns:minmax(0,1fr)}
+  .more{grid-template-columns:minmax(0,1fr)}
   section{padding:64px 0}
   .about,.edu{gap:36px}
 }
@@ -155,7 +149,6 @@ footer p{margin:0;max-width:none}
       <a class="name" href="#">César Roa</a>
       <ul>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#stack">Stack</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -275,42 +268,6 @@ footer p{margin:0;max-width:none}
         <div>
           <h3><a href="https://github.com/clrm2911/gestor-datos-personales">Gestor de datos personales</a></h3>
           <p>Six Node.js microservices behind an nginx gateway with a React frontend, run with Docker Compose. Next up: security checks in its pipeline.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="next">
-    <div class="wrap">
-      <h2>Building next</h2>
-      <div class="next">
-        <div>
-          <h3>A URL shortener, from scratch</h3>
-          <p>A small app on purpose, so the work goes into running it: Docker, a CI/CD pipeline, Terraform, Kubernetes, and monitoring with Prometheus and Grafana.</p>
-        </div>
-        <div>
-          <h3>DevSecOps for my microservices</h3>
-          <p>Adding security checks to the pipeline of <a href="https://github.com/clrm2911/gestor-datos-personales">Gestor de datos personales</a>, so every change is scanned before it ships.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="stack">
-    <div class="wrap">
-      <h2>Stack</h2>
-      <div class="skills">
-        <div>
-          <h3>Infrastructure and DevOps</h3>
-          <ul><li>Linux</li><li>Bash</li><li>Ansible</li><li>Docker</li><li>Vagrant</li><li>GitHub Actions</li><li>systemd</li><li>Apache</li><li>DNS and networking</li><li>AWS fundamentals</li></ul>
-        </div>
-        <div>
-          <h3>Backend</h3>
-          <ul><li>TypeScript</li><li>NestJS</li><li>Clean Architecture</li><li>Next.js</li><li>Python</li><li>Flask</li><li>Prisma</li></ul>
-        </div>
-        <div>
-          <h3>Data</h3>
-          <ul><li>PostgreSQL</li><li>MySQL</li><li>Oracle</li><li>MongoDB</li><li>Redis</li><li>SQL</li><li>Apache Hop</li><li>ETL and data modeling</li></ul>
         </div>
       </div>
     </div>
