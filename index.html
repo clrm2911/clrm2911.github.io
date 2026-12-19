@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>César Roa, backend and DevOps</title>
-<meta name="claude:search" content="One-page developer portfolio for a systems engineering student looking for backend internships, with an interest in DevOps and cloud. It opens on a blue band with a network topology diagram of a nine-server Linux lab, then lists projects with links to their code, education and contact links. Similar to a personal website or online CV.">
+<meta name="claude:search" content="One-page developer portfolio for a systems engineering student looking for backend internships, with an interest in DevOps and cloud. It opens on a blue band with an architecture diagram of the backend of a RAG study platform, then lists projects with links to their code, education and contact links. Similar to a personal website or online CV.">
 <meta name="description" content="César Roa, Systems and Computer Engineering student at Universidad del Norte. Backend development with NestJS, Next.js and PostgreSQL, RAG features, and Linux automation with Ansible, Docker and GitHub Actions. Open to 2027 backend internships, with a strong interest in DevOps and cloud.">
 <meta property="og:title" content="César Roa, backend and DevOps">
 <meta property="og:description" content="Backend, AI and Linux automation projects. Open to 2027 internships.">
@@ -168,25 +168,24 @@ footer p{margin:0;max-width:none}
 
       <figure>
         <svg class="topo" viewBox="0 0 700 470" role="img" aria-labelledby="topo-t topo-d">
-          <title id="topo-t">Network_Lab topology</title>
-          <desc id="topo-d">Nine virtual machines on the 10.10.40.0/24 network: a client gets its address from a DHCP server and resolves names through a primary and a secondary Bind9 DNS server, which share the zone. It reaches an Apache web server that reads MySQL on a separate database host through an SSH tunnel, and an Apache load balancer in front of two backends.</desc>
+          <title id="topo-t">NorthSpace backend architecture</title>
+          <desc id="topo-d">A student uploads sources and asks questions through the web app. The Next.js API, protected with JWT and deployed on Vercel, embeds the sources with Gemini and stores them through Prisma in PostgreSQL with pgvector on Neon, with full-text search as a fallback. It sends the retrieved passages to Groq, which returns answers with citations and study material such as summaries, quizzes and flashcards.</desc>
           <g>
             <line class="edge" pathLength="1" style="--i:0" x1="350" y1="215" x2="85" y2="45"/>
-            <line class="edge" pathLength="1" style="--i:1" x1="350" y1="215" x2="280" y2="45"/>
-            <line class="edge" pathLength="1" style="--i:2" x1="85" y1="45" x2="280" y2="45"/>
-            <line class="edge" pathLength="1" style="--i:3" x1="350" y1="215" x2="605" y2="45"/>
-            <line class="edge" pathLength="1" style="--i:4" x1="350" y1="215" x2="85" y2="325"/>
-            <line class="edge tunnel" pathLength="1" style="--i:5" x1="85" y1="325" x2="85" y2="435"/>
-            <line class="edge" pathLength="1" style="--i:6" x1="350" y1="215" x2="605" y2="275"/>
-            <line class="edge" pathLength="1" style="--i:7" x1="605" y1="275" x2="495" y2="435"/>
-            <line class="edge" pathLength="1" style="--i:8" x1="605" y1="275" x2="635" y2="435"/>
+            <line class="edge" pathLength="1" style="--i:1" x1="350" y1="215" x2="605" y2="45"/>
+            <line class="edge" pathLength="1" style="--i:2" x1="350" y1="215" x2="85" y2="325"/>
+            <line class="edge" pathLength="1" style="--i:3" x1="85" y1="325" x2="85" y2="435"/>
+            <line class="edge" pathLength="1" style="--i:4" x1="350" y1="215" x2="605" y2="275"/>
+            <line class="edge" pathLength="1" style="--i:5" x1="605" y1="275" x2="495" y2="435"/>
+            <line class="edge" pathLength="1" style="--i:6" x1="605" y1="275" x2="635" y2="435"/>
           </g>
-          <text class="lbl" x="182" y="12" text-anchor="middle">zone transfer</text>
-          <text class="lbl" x="98" y="384">SSH tunnel to MySQL</text>
-          <text class="lbl" x="490" y="152">DHCP lease</text>
+          <text class="lbl" x="205" y="150" text-anchor="end">upload, ask</text>
+          <text class="lbl" x="490" y="152">embed chunks</text>
+          <text class="lbl" x="235" y="298">Prisma</text>
+          <text class="lbl" x="392" y="262">retrieved passages</text>
           <g id="nodes"></g>
         </svg>
-        <figcaption><a href="https://github.com/clrm2911/Network_Lab">Network_Lab</a>, the lab I rebuilt as code. Vagrant creates the nine VMs, Ansible configures every service, and GitHub Actions tests each push, failover included.</figcaption>
+        <figcaption><a href="https://github.com/clrm2911/NorthSpace">NorthSpace</a>, the RAG backend I built for my degree project. The Next.js API embeds each source with Gemini, stores it in PostgreSQL with pgvector, and has Groq answer only from those sources, citing them.</figcaption>
       </figure>
     </div>
   </div>
@@ -310,15 +309,14 @@ footer p{margin:0;max-width:none}
 <script>
 {
   const nodes = [
-    ["dns1", "10.10.40.20", 20, 20],
-    ["dns2", "10.10.40.26", 215, 20],
-    ["dhcp", "10.10.40.120", 540, 20],
-    ["client", "from DHCP", 285, 190, "hub"],
-    ["web1", "10.10.40.41", 20, 300],
-    ["db", "10.10.40.31", 20, 410],
-    ["lb", "10.10.40.27", 540, 250],
-    ["backend1", "10.10.40.51", 430, 410],
-    ["backend2", "10.10.40.52", 570, 410]
+    ["student", "web app", 20, 20],
+    ["Gemini", "embeddings", 540, 20],
+    ["Next.js API", "JWT · Vercel", 285, 190, "hub"],
+    ["Groq", "LLM", 540, 250],
+    ["PostgreSQL", "pgvector · Neon", 20, 300],
+    ["full-text", "search fallback", 20, 410],
+    ["answers", "with citations", 430, 410],
+    ["study tools", "quizzes, cards", 570, 410]
   ];
   const g = document.getElementById("nodes");
   g.innerHTML = nodes.map(([h, ip, x, y, cls], i) =>
