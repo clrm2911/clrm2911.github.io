@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>César Roa, DevOps and backend</title>
-<meta name="claude:search" content="One-page developer portfolio for a systems engineering student looking for DevOps, cloud and backend internships. It opens on a blue band with a network topology diagram of a nine-server Linux lab, then lists projects with links to their code, education and contact links. Similar to a personal website or online CV.">
-<meta name="description" content="César Roa, Systems and Computer Engineering student at Universidad del Norte. Linux automation with Ansible, Docker and GitHub Actions, backend with NestJS, and data pipelines. Open to 2027 DevOps, cloud and backend internships.">
-<meta property="og:title" content="César Roa, DevOps and backend">
-<meta property="og:description" content="Linux automation, backend and data projects. Open to 2027 internships.">
+<title>César Roa, backend and DevOps</title>
+<meta name="claude:search" content="One-page developer portfolio for a systems engineering student looking for backend internships, with an interest in DevOps and cloud. It opens on a blue band with a network topology diagram of a nine-server Linux lab, then lists projects with links to their code, education and contact links. Similar to a personal website or online CV.">
+<meta name="description" content="César Roa, Systems and Computer Engineering student at Universidad del Norte. Backend development with NestJS, Next.js and PostgreSQL, RAG features, and Linux automation with Ansible, Docker and GitHub Actions. Open to 2027 backend internships, with a strong interest in DevOps and cloud.">
+<meta property="og:title" content="César Roa, backend and DevOps">
+<meta property="og:description" content="Backend, AI and Linux automation projects. Open to 2027 internships.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -157,8 +157,8 @@ footer p{margin:0;max-width:none}
     <div class="hero">
       <div>
         <h1>Automate the boring, secure the rest.</h1>
-        <p>I’m César Roa, a final-year Systems and Computer Engineering student at Universidad del Norte in Barranquilla, Colombia. I build backends and automate the Linux infrastructure they run on, then write tests that prove it works.</p>
-        <p class="status">Open to 2027 internships in DevOps, cloud or backend</p>
+        <p>I’m César Roa, a final-year Systems and Computer Engineering student at Universidad del Norte in Barranquilla, Colombia. I build backends, from REST APIs and relational databases to AI features built on RAG, and I automate the Linux infrastructure they run on, then write tests that prove it works.</p>
+        <p class="status">Open to 2027 backend internships, with a strong interest in DevOps and cloud</p>
         <div class="actions">
           <a class="btn solid" href="#projects">See my projects</a>
           <a class="btn line" href="https://www.linkedin.com/in/cesar-roa-lm672">LinkedIn</a>
@@ -197,14 +197,14 @@ footer p{margin:0;max-width:none}
     <div class="wrap about">
       <div>
         <h2>About</h2>
-        <p class="lead">I like infrastructure that can be rebuilt from a repository and checked by a pipeline, not configured by hand and hoped for.</p>
-        <p>My focus is infrastructure, automation and deploying applications on Linux, with academic experience in backend development and data. I work with AI-assisted workflows, automate what’s repetitive and work through problems with a method.</p>
-        <p>In team projects I’ve moved between backend, frontend and DevOps work. I’m looking for a 2027 internship in DevOps, cloud, Linux administration or backend, and I’m open to data roles too.</p>
+        <p class="lead">I like backends with clear boundaries, data models that hold up, and infrastructure that can be rebuilt from a repository and checked by a pipeline.</p>
+        <p>My focus is backend development: REST APIs, relational databases and AI features built on RAG, plus automating the infrastructure and deployment behind them on Linux. I build software efficiently with AI-assisted workflows, automate what’s repetitive and work through problems with a method.</p>
+        <p>In team projects I’ve moved between backend, frontend and DevOps work. I’m looking for a 2027 backend engineering internship, with a strong interest in DevOps and cloud.</p>
       </div>
       <dl class="facts">
         <div><dt>Based in</dt><dd>Barranquilla, Colombia</dd></div>
         <div><dt>Graduating</dt><dd>July 2027</dd></div>
-        <div><dt>Looking for</dt><dd>2027 internship in DevOps, cloud or backend</dd></div>
+        <div><dt>Looking for</dt><dd>2027 backend internship</dd></div>
         <div><dt>Languages</dt><dd>Spanish, English, French</dd></div>
       </dl>
     </div>
@@ -214,6 +214,32 @@ footer p{margin:0;max-width:none}
     <div class="wrap">
       <h2>Projects</h2>
 
+      <article class="project">
+        <div>
+          <h3><a href="https://github.com/clrm2911/NorthSpace">NorthSpace</a></h3>
+          <p class="meta">Degree project, November 2026</p>
+          <p class="meta role">Backend developer, team of two</p>
+        </div>
+        <div>
+          <p>A RAG study platform in the style of NotebookLM. Students upload PDF, DOCX, PPTX or TXT sources and get summaries, quizzes, flashcards and a chat that answers only from those sources, citing them.</p>
+          <p>I built the REST API with JWT auth, the retrieval pipeline with Gemini embeddings and a full-text search fallback, and Groq as the language model. It’s deployed on Vercel and covered by vitest unit tests and a 57-check API smoke test.</p>
+          <p class="stack"><b>Built with</b> Next.js, TypeScript, PostgreSQL, pgvector, Neon, Prisma, Vercel, vitest</p>
+          <div class="links"><a href="https://github.com/clrm2911/NorthSpace">Code on GitHub</a></div>
+        </div>
+      </article>
+      <article class="project">
+        <div>
+          <h3><a href="https://github.com/ZenenContreras/BackendFinal">SQL Judge</a></h3>
+          <p class="meta">Universidad del Norte, May 2026</p>
+          <p class="meta role">Backend developer, team of five</p>
+        </div>
+        <div>
+          <p>An online judge that grades students’ SQL queries. Each submission runs in a Docker container with memory and CPU limits, queued through Redis and BullMQ.</p>
+          <p>I built the full challenges module and a rule-based query optimization analyzer wired into the submission worker.</p>
+          <p class="stack"><b>Built with</b> NestJS, TypeScript, Clean Architecture, PostgreSQL, Prisma, Redis, BullMQ, Docker</p>
+          <div class="links"><a href="https://github.com/ZenenContreras/BackendFinal">Code on GitHub</a></div>
+        </div>
+      </article>
       <article class="project">
         <div>
           <h3><a href="https://github.com/clrm2911/Network_Lab">Network_Lab</a></h3>
@@ -228,38 +254,11 @@ footer p{margin:0;max-width:none}
         </div>
       </article>
 
-      <article class="project">
-        <div>
-          <h3><a href="https://github.com/ZenenContreras/BackendFinal">SQL Judge</a></h3>
-          <p class="meta">Universidad del Norte, May 2026</p>
-          <p class="meta role">Backend developer, team of five</p>
-        </div>
-        <div>
-          <p>An online judge that grades students’ SQL queries. Each submission runs in a Docker container with memory and CPU limits, queued through Redis and BullMQ.</p>
-          <p>I built the full challenges module and a rule-based query optimization analyzer wired into the submission worker.</p>
-          <p class="stack"><b>Built with</b> NestJS, TypeScript, Clean Architecture, PostgreSQL, Prisma, Redis, BullMQ, Docker</p>
-          <div class="links"><a href="https://github.com/ZenenContreras/BackendFinal">Code on GitHub</a></div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3><a href="https://github.com/clrm2911/etl-dimensiones">Star-schema ETL</a></h3>
-          <p class="meta">Universidad del Norte, May 2026</p>
-          <p class="meta role">Data modeling and loading</p>
-        </div>
-        <div>
-          <p>Apache Hop pipelines that load two social media CSV sources into MySQL and turn them into a star schema: six dimensions with surrogate keys and one fact table, orchestrated in a workflow that can be re-run, with analytical queries on top.</p>
-          <p class="stack"><b>Built with</b> Apache Hop, MySQL, SQL, Docker Compose</p>
-          <div class="links"><a href="https://github.com/clrm2911/etl-dimensiones">Code on GitHub</a></div>
-        </div>
-      </article>
-
       <p class="subhead">More on GitHub</p>
       <div class="more">
         <div>
-          <h3><a href="https://github.com/clrm2911/NorthSpace">NorthSpace</a></h3>
-          <p>A study platform where students upload their sources and get summaries, quizzes and chat answers that cite them. Next.js, PostgreSQL with pgvector, Prisma.</p>
+          <h3><a href="https://github.com/clrm2911/etl-dimensiones">Star-schema ETL</a></h3>
+          <p>Apache Hop pipelines that load two social media CSV sources into MySQL and build a star schema with six dimensions and a fact table. Apache Hop, MySQL, Docker Compose.</p>
         </div>
         <div>
           <h3><a href="https://github.com/clrm2911/unifuturo">unifuturo</a></h3>
