@@ -3,330 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>César Roa, backend and DevOps</title>
-<meta name="claude:search" content="One-page developer portfolio for a systems engineering student looking for backend internships, with an interest in DevOps and cloud. It opens on a blue band with an architecture diagram of the backend of a RAG study platform, then lists projects with links to their code, education and contact links. Similar to a personal website or online CV.">
-<meta name="description" content="César Roa, Systems and Computer Engineering student at Universidad del Norte. Backend development with NestJS, Next.js and PostgreSQL, RAG features, and Linux automation with Ansible, Docker and GitHub Actions. Open to 2027 backend internships, with a strong interest in DevOps and cloud.">
-<meta property="og:title" content="César Roa, backend and DevOps">
-<meta property="og:description" content="Backend, AI and Linux automation projects. Open to 2027 internships.">
+<title>César Roa, portfolio</title>
+<meta name="claude:search" content="Personal portfolio of a systems engineering student. Visitors scroll and follow one HTTP request as it moves from the browser through an API, business logic and a database, then back with a 200 OK. It shows three projects with media, a small trace of code the author wrote in each, a stack table and contact links.">
+<meta name="description" content="César Roa, Systems and Computer Engineering student at Universidad del Norte, graduating in 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0d1b2e);
-  --ink:light-dark(#0f2240,#e6ecf4);
-  --muted:light-dark(#4e6280,#9fb0c6);
-  --rule:light-dark(#d7dfea,#23364f);
-  --accent:light-dark(#0a66c2,#6fb2ff);
-  --band:light-dark(#0a4fa3,#0a3d7a);
-  --band-ink:#ffffff;
-  --ok:#62d68f;
-  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
-.band :focus-visible{outline-color:#fff}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#0f2240;padding:8px 12px;z-index:9}
-.skip:focus{left:8px}
-h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-0.01em}
-h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:32px}
-h3{font-size:22px;font-weight:700}
-p{margin:0 0 1em;max-width:66ch}
-
-/* Hero band */
-.band{background:var(--band);color:var(--band-ink)}
-.band a{color:#fff}
-nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding:22px 0}
-nav .name{font-weight:800;font-size:19px;text-decoration:none}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
-nav ul a{text-decoration:none;opacity:.85;padding:6px 0;display:inline-block}
-nav ul a:hover{opacity:1;text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding:40px 0 72px}
-.hero h1{font-size:clamp(38px,5.2vw,60px);line-height:1.04;margin-bottom:24px}
-.hero p{font-size:19px;color:#dce8f7}
-.status{display:flex;align-items:center;gap:10px;font-weight:500;margin:28px 0}
-.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(98,214,143,.25);flex:none}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid #fff}
-.btn.solid{background:#fff;color:var(--band)}
-.btn.solid:hover{background:#e6f0fb}
-.btn.line{color:#fff}
-.btn.line:hover{background:rgba(255,255,255,.12)}
-figure{margin:0}
-.topo{width:100%;height:auto;display:block}
-.topo .edge{stroke:rgba(255,255,255,.55);stroke-width:1.5;fill:none}
-.topo .tunnel{stroke:#fff;stroke-width:3.5}
-.topo .node rect{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.7);stroke-width:1.2}
-.topo .node.hub rect{fill:rgba(255,255,255,.18)}
-.topo .host{font:600 14px var(--mono);fill:#fff}
-.topo .ip{font:400 11.5px var(--mono);fill:#c4d7ee}
-.topo .lbl{font:500 12.5px var(--sans);fill:#dce8f7}
-.topo .dot{fill:var(--ok)}
-figcaption{font-size:15px;color:#c4d7ee;margin-top:14px;max-width:60ch}
-figcaption a{font-weight:600}
-
-/* One orchestrated moment: the lab provisions itself on load */
-@media (prefers-reduced-motion:no-preference){
-  .topo .edge{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s ease-out forwards;animation-delay:calc(var(--i) * 90ms + 200ms)}
-  .topo .dot{opacity:0;transform-box:fill-box;transform-origin:center;animation:up .35s ease-out forwards;animation-delay:calc(var(--i) * 110ms + 900ms)}
-}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes up{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
-
-/* Sections */
-section{padding:88px 0;border-top:1px solid var(--rule)}
-section:first-of-type{border-top:0}
-.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px}
-.about .lead{font-size:22px;line-height:1.45;font-weight:500}
-.facts{margin:0;display:grid;gap:18px;align-content:start}
-.facts div{border-left:3px solid var(--accent);padding-left:16px}
-.facts dt{color:var(--muted);font-size:15px}
-.facts dd{margin:0;font-weight:700}
-
-.project{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 56px;padding:36px 0;border-top:1px solid var(--rule)}
-.project:last-of-type{border-bottom:1px solid var(--rule)}
-.project h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:10px}
-.project h3 a{color:var(--ink);text-decoration:none}
-.project h3 a:hover{color:var(--accent);text-decoration:underline}
-.meta{color:var(--muted);font-size:15px;margin:0}
-.project .role{font-weight:700;margin-top:4px}
-.stack{font-size:15px;color:var(--muted);margin:14px 0 0}
-.stack b{color:var(--ink);font-weight:700}
-.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-weight:700;font-size:16px}
-
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
-.more h3{font-size:19px;margin-bottom:8px}
-.more p{font-size:16px;color:var(--muted)}
-.subhead{font-size:20px;font-weight:700;margin:64px 0 0}
-
-
-
-.edu{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px}
-.edu .school{font-size:24px;font-weight:700;margin:0 0 4px}
-.edu ul{margin:24px 0 0;padding-left:20px}
-.edu li{margin-bottom:10px}
-.langs{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px}
-.langs dt{font-weight:700}
-.langs dd{margin:0;color:var(--muted)}
-
-.contact{padding:88px 0}
-.contact h2{font-size:clamp(30px,4vw,48px);max-width:20ch;margin-bottom:28px}
-.contact p{color:#dce8f7}
-footer{border-top:1px solid rgba(255,255,255,.2);padding:24px 0 32px;font-size:15px;color:#c4d7ee}
-footer p{margin:0;max-width:none}
-
-@media (max-width:900px){
-  .hero,.about,.project,.edu{grid-template-columns:minmax(0,1fr)}
-  .hero{gap:36px;padding-bottom:56px}
-  .more{grid-template-columns:minmax(0,1fr)}
-  section{padding:64px 0}
-  .about,.edu{gap:36px}
-}
-@media (max-width:520px){
-  body{font-size:16px}
-  .wrap{padding:0 18px}
-  nav ul{gap:2px 16px;font-size:15px}
-  .hero p{font-size:17px}
-  .about .lead{font-size:19px}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#api">Skip to projects</a>
 
-<header class="band">
-  <div class="wrap">
-    <nav aria-label="Main">
-      <a class="name" href="#">César Roa</a>
-      <ul>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<div class="wrap">
 
-    <div class="hero">
-      <div>
-        <h1>Automate the boring, secure the rest.</h1>
-        <p>I’m César Roa, a final-year Systems and Computer Engineering student at Universidad del Norte in Barranquilla, Colombia. I build backends with REST APIs and relational databases, and I automate the Linux infrastructure they run on, then write tests that prove it works.</p>
-        <p class="status">Open to 2027 backend internships, with a strong interest in DevOps and cloud</p>
-        <div class="actions">
-          <a class="btn solid" href="#projects">See my projects</a>
-          <a class="btn line" href="https://www.linkedin.com/in/cesar-roa-lm672">LinkedIn</a>
-          <a class="btn line" href="https://github.com/clrm2911">GitHub</a>
-        </div>
-      </div>
-
-      <figure>
-        <svg class="topo" viewBox="0 0 700 470" role="img" aria-labelledby="topo-t topo-d">
-          <title id="topo-t">NorthSpace backend architecture</title>
-          <desc id="topo-d">A student uploads sources and asks questions through the web app. The Next.js API, protected with JWT and deployed on Vercel, embeds the sources with Gemini and stores them through Prisma in PostgreSQL with pgvector on Neon, with full-text search as a fallback. It sends the retrieved passages to Groq, which returns answers with citations and study material such as summaries, quizzes and flashcards.</desc>
-          <g>
-            <line class="edge" pathLength="1" style="--i:0" x1="350" y1="215" x2="85" y2="45"/>
-            <line class="edge" pathLength="1" style="--i:1" x1="350" y1="215" x2="605" y2="45"/>
-            <line class="edge" pathLength="1" style="--i:2" x1="350" y1="215" x2="85" y2="325"/>
-            <line class="edge" pathLength="1" style="--i:3" x1="85" y1="325" x2="85" y2="435"/>
-            <line class="edge" pathLength="1" style="--i:4" x1="350" y1="215" x2="605" y2="275"/>
-            <line class="edge" pathLength="1" style="--i:5" x1="605" y1="275" x2="495" y2="435"/>
-            <line class="edge" pathLength="1" style="--i:6" x1="605" y1="275" x2="635" y2="435"/>
-          </g>
-          <text class="lbl" x="205" y="150" text-anchor="end">upload, ask</text>
-          <text class="lbl" x="490" y="152">embed chunks</text>
-          <text class="lbl" x="235" y="298">Prisma</text>
-          <text class="lbl" x="392" y="262">retrieved passages</text>
-          <g id="nodes"></g>
-        </svg>
-        <figcaption><a href="https://github.com/clrm2911/NorthSpace">NorthSpace</a>, the RAG backend I built for my degree project. The Next.js API embeds each source with Gemini, stores it in PostgreSQL with pgvector, and has Groq answer only from those sources, citing them.</figcaption>
-      </figure>
-    </div>
-  </div>
-</header>
+<aside class="rail" aria-label="Sections">
+  <div class="track" aria-hidden="true"><span class="fill"></span><span class="packet" id="packet">GET /</span></div>
+  <ol class="stops">
+    <li><a href="#browser"><b>Browser</b><span>Who I am</span></a></li>
+    <li><a href="#api"><b>API</b><span>Projects</span></a></li>
+    <li><a href="#logic"><b>Logic</b><span>Code I wrote</span></a></li>
+    <li><a href="#database"><b>Database</b><span>Stack and education</span></a></li>
+    <li><a href="#response"><b>200 OK</b><span>Contact</span></a></li>
+  </ol>
+</aside>
 
 <main id="main">
-  <section id="about">
-    <div class="wrap about">
-      <div>
-        <h2>About</h2>
-        <p class="lead">I like backends with clear boundaries and tested APIs, running on infrastructure that can be rebuilt from a repository and checked by a pipeline.</p>
-        <p>My focus is backend development: REST APIs, relational databases, AI features built on RAG, plus automating the infrastructure and deployment behind them on Linux. I build software efficiently with AI-assisted workflows, automate what’s repetitive and work through problems with a method.</p>
-        <p>In team projects I’ve moved between backend, frontend and DevOps work. I’m looking for a 2027 backend engineering internship, with a strong interest in DevOps and cloud.</p>
-      </div>
-      <dl class="facts">
-        <div><dt>Based in</dt><dd>Barranquilla, Colombia</dd></div>
-        <div><dt>Graduating</dt><dd>July 2027</dd></div>
-        <div><dt>Looking for</dt><dd>2027 backend internship</dd></div>
-        <div><dt>Languages</dt><dd>Spanish, English, French</dd></div>
-      </dl>
+
+<section id="browser" class="stop hero" data-packet="GET /">
+  <div class="intro">
+    <h1>César Roa</h1>
+    <p class="lede">Systems and Computer Engineering student at Universidad del Norte, graduating in 2027. Looking for a 2027 internship.</p>
+    <div class="cv">
+      <a class="btn" href="cv/CV_Cesar_Roa_English.pdf">Download CV</a>
+      <a class="btn quiet" href="cv/CV_Cesar_Roa_Espanol.pdf" hreflang="es">Versión en español</a>
     </div>
-  </section>
+    <p class="links"><a href="https://github.com/clrm2911">GitHub</a><a href="https://www.linkedin.com/in/cesar-roa-lm672">LinkedIn</a></p>
+  </div>
+  <figure class="request">
+<pre><code><span class="verb">GET</span> /cesar-roa HTTP/1.1
+Host: clrm2911.github.io
+X-Looking-For: 2027 internship
+X-Based-In: Barranquilla, Colombia</code></pre>
+    <figcaption>Scroll to follow this request through the stack.</figcaption>
+  </figure>
+</section>
 
-  <section id="projects">
-    <div class="wrap">
-      <h2>Projects</h2>
+<section id="api" class="stop" data-packet="GET /projects">
+  <header class="head">
+    <code class="call">GET /projects</code>
+    <h2>Projects</h2>
+  </header>
+  <div class="projects">
 
-      <article class="project">
-        <div>
-          <h3><a href="https://github.com/clrm2911/NorthSpace">NorthSpace</a></h3>
-          <p class="meta">Degree project, November 2026</p>
-          <p class="meta role">Backend developer, team of two</p>
-        </div>
-        <div>
-          <p>A RAG study platform in the style of NotebookLM. Students upload PDF, DOCX, PPTX or TXT sources and get summaries, quizzes, flashcards and a chat that answers only from those sources, citing them.</p>
-          <p>I built the REST API with JWT auth, the retrieval pipeline with Gemini embeddings and a full-text search fallback, and Groq as the language model. It’s deployed on Vercel and covered by vitest unit tests and a 57-check API smoke test.</p>
-          <p class="stack"><b>Built with</b> Next.js, TypeScript, PostgreSQL, pgvector, Neon, Prisma, Vercel, vitest</p>
-          <div class="links"><a href="https://github.com/clrm2911/NorthSpace">Code on GitHub</a></div>
-        </div>
-      </article>
-      <article class="project">
-        <div>
-          <h3><a href="https://github.com/ZenenContreras/BackendFinal">SQL Judge</a></h3>
-          <p class="meta">Universidad del Norte, May 2026</p>
-          <p class="meta role">Backend developer, team of five</p>
-        </div>
-        <div>
-          <p>An online judge that grades students’ SQL queries. Each submission runs in a Docker container with memory and CPU limits, queued through Redis and BullMQ.</p>
-          <p>I built the full challenges module and a rule-based query optimization analyzer wired into the submission worker.</p>
-          <p class="stack"><b>Built with</b> NestJS, TypeScript, Clean Architecture, PostgreSQL, Prisma, Redis, BullMQ, Docker</p>
-          <div class="links"><a href="https://github.com/ZenenContreras/BackendFinal">Code on GitHub</a></div>
-        </div>
-      </article>
-      <article class="project">
-        <div>
-          <h3><a href="https://github.com/clrm2911/Network_Lab">Network_Lab</a></h3>
-          <p class="meta">Personal project, December 2026</p>
-          <p class="meta role">Infrastructure and automation, solo</p>
-        </div>
-        <div>
-          <p>A Linux network services lab built as Infrastructure as Code. Ansible configures nine Ubuntu servers: primary and secondary Bind9 DNS, DHCP, Apache with HTTPS and a PHP intranet, MySQL in Docker behind an SSH-only firewall, a systemd-managed SSH tunnel, and load balancing between two backends.</p>
-          <p>Every push runs the playbooks against nine systemd containers in GitHub Actions, then checks DNS, the tunnel, failover and idempotency.</p>
-          <p class="stack"><b>Built with</b> Ansible, Vagrant, Ubuntu 24.04, Bind9, Apache, MySQL, Docker, ufw, systemd, GitHub Actions</p>
-          <div class="links"><a href="https://github.com/clrm2911/Network_Lab">Code on GitHub</a></div>
-        </div>
-      </article>
-
-      <p class="subhead">More on GitHub</p>
-      <div class="more">
-        <div>
-          <h3><a href="https://github.com/clrm2911/unifuturo">unifuturo</a></h3>
-          <p>An admissions app where I fixed access control, session and data integrity bugs behind a test harness that runs against a disposable Oracle schema. Flask, Oracle, Docker.</p>
-        </div>
-        <div>
-          <h3><a href="https://github.com/clrm2911/gestor-datos-personales">Gestor de datos personales</a></h3>
-          <p>A personal data manager I’m building as microservices. The repository holds its structure so far, and security checks in its pipeline come next.</p>
-        </div>
+    <article class="project">
+      <div class="media" role="img" aria-label="Sketch of the NorthSpace chat answering with a cited source">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <rect x="14" y="14" width="292" height="172" rx="10" class="frame"/>
+          <rect x="120" y="34" width="168" height="30" rx="15" class="me"/>
+          <rect x="32" y="78" width="200" height="56" rx="14" class="bot"/>
+          <rect x="44" y="92" width="150" height="7" rx="3.5" class="txt"/>
+          <rect x="44" y="106" width="120" height="7" rx="3.5" class="txt"/>
+          <rect x="172" y="104" width="30" height="14" rx="7" class="cite"/>
+          <rect x="32" y="152" width="256" height="20" rx="10" class="input"/>
+        </svg>
+        <span class="soon">Conversation demo</span>
       </div>
+      <h3>NorthSpace</h3>
+      <p>A study platform: students upload their notes and get summaries, quizzes, flashcards and a chat that cites its sources.</p>
+      <p class="mine">Degree project, team of two. I built the REST API, authentication and the retrieval pipeline.</p>
+      <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL + pgvector</li><li>Prisma</li><li>Vitest</li></ul>
+      <a class="code" href="https://github.com/clrm2911/NorthSpace">Code on GitHub</a>
+    </article>
+
+    <article class="project">
+      <div class="media" role="img" aria-label="Sketch of SQL Judge grading a submitted query">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <rect x="14" y="14" width="292" height="172" rx="10" class="frame"/>
+          <rect x="32" y="36" width="190" height="9" rx="4.5" class="txt"/>
+          <rect x="32" y="54" width="150" height="9" rx="4.5" class="txt"/>
+          <rect x="32" y="72" width="170" height="9" rx="4.5" class="txt"/>
+          <rect x="32" y="110" width="110" height="30" rx="15" class="me"/>
+          <circle cx="250" cy="125" r="34" class="score"/>
+          <text x="250" y="131" text-anchor="middle" class="scoretxt">7/10</text>
+        </svg>
+        <span class="soon">Evaluation demo</span>
+      </div>
+      <h3>SQL Judge</h3>
+      <p>A judge for SQL coursework: students submit queries, a worker runs them in a throwaway Postgres container and returns a grade with feedback.</p>
+      <p class="mine">Team of five. I built the challenges module and the analyzer that scores each query.</p>
+      <ul class="tags"><li>NestJS</li><li>TypeScript</li><li>PostgreSQL</li><li>Redis + BullMQ</li><li>Prisma</li><li>Docker</li></ul>
+      <a class="code" href="https://github.com/ZenenContreras/BackendFinal">Code on GitHub</a>
+    </article>
+
+    <article class="project">
+      <div class="media" role="img" aria-label="Diagram of the lab network: a client connected to DHCP, two DNS servers, a web server with its database and a load balancer with two backends">
+        <svg viewBox="0 0 320 200" aria-hidden="true" class="graph">
+          <g class="edges">
+            <line x1="160" y1="100" x2="60" y2="44"/><line x1="160" y1="100" x2="160" y2="34"/><line x1="160" y1="100" x2="260" y2="44"/>
+            <line x1="160" y1="34" x2="260" y2="44" class="dash"/>
+            <line x1="160" y1="100" x2="70" y2="160"/><line x1="70" y1="160" x2="40" y2="110" class="thick"/>
+            <line x1="160" y1="100" x2="250" y2="150"/><line x1="250" y1="150" x2="290" y2="110"/><line x1="250" y1="150" x2="290" y2="186"/>
+          </g>
+          <g class="nodes">
+            <circle cx="160" cy="100" r="15" class="hub"/><text x="160" y="104">client</text>
+            <circle cx="60" cy="44" r="12"/><text x="60" y="24">dhcp</text>
+            <circle cx="160" cy="34" r="12"/><text x="160" y="16">dns1</text>
+            <circle cx="260" cy="44" r="12"/><text x="260" y="24">dns2</text>
+            <circle cx="70" cy="160" r="12"/><text x="70" y="186">web1</text>
+            <circle cx="40" cy="110" r="10"/><text x="40" y="92">db</text>
+            <circle cx="250" cy="150" r="12"/><text x="226" y="178">lb</text>
+            <circle cx="290" cy="110" r="9"/><circle cx="290" cy="186" r="9"/>
+          </g>
+        </svg>
+        <span class="soon">Lab topology</span>
+      </div>
+      <h3>Network_Lab</h3>
+      <p>A Linux network services lab (DHCP, DNS, HTTPS web server, MySQL and a load balancer) defined as code and tested on every push.</p>
+      <p class="mine">Solo project.</p>
+      <ul class="tags"><li>Ansible</li><li>Vagrant</li><li>Bind9</li><li>Apache</li><li>MySQL</li><li>GitHub Actions</li></ul>
+      <a class="code" href="https://github.com/clrm2911/Network_Lab">Code on GitHub</a>
+    </article>
+
+  </div>
+</section>
+
+<section id="logic" class="stop" data-packet="run()">
+  <header class="head">
+    <code class="call">run()</code>
+    <h2>Code I wrote</h2>
+    <p class="sub">One piece from each project, played as the request passes through.</p>
+  </header>
+
+  <div class="logic">
+    <div class="explain">
+      <h3>Search that doesn't give up</h3>
+      <p class="from">NorthSpace</p>
+      <p>The chat looks for passages by meaning first. If that fails or finds nothing, it falls back to keyword search, then to the first passages of the document, so every answer has a source to cite.</p>
     </div>
-  </section>
+    <ol class="trace">
+      <li class="cut"><code>porVector()</code><span>search by meaning with pgvector</span><em>0 rows</em></li>
+      <li class="ok"><code>porTexto()</code><span>Postgres full-text search</span><em>6 passages</em></li>
+      <li class="skip"><code>primeros()</code><span>first passages of the document</span><em>not needed</em></li>
+    </ol>
+  </div>
 
-  <section id="education">
-    <div class="wrap edu">
-      <div>
-        <h2>Education</h2>
-        <p class="school">Universidad del Norte</p>
-        <p class="meta">Bachelor’s in Systems and Computer Engineering (Ingeniería de Sistemas y Computación), July 2022 to July 2027, expected</p>
-        <ul>
-          <li><strong>Best ICFES scholarship:</strong> full tuition for the whole degree, awarded for high score on Colombia’s national high school exam.</li>
-          <li><strong>AI-Assisted Software Development:</strong> course at BIG School, 2026.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Languages</h3>
-        <dl class="langs">
-          <dt>Spanish</dt><dd>Native</dd>
-          <dt>English</dt><dd>Upper-intermediate</dd>
-          <dt>French</dt><dd>Intermediate</dd>
-        </dl>
-      </div>
+  <div class="logic">
+    <div class="explain">
+      <h3>Grading a query</h3>
+      <p class="from">SQL Judge</p>
+      <p>Each submission starts at 10. Every bad habit takes points off, and the analyzer suggests the index that would help.</p>
     </div>
-  </section>
+    <ol class="trace">
+      <li class="in"><code>SELECT * FROM orders WHERE status = 'paid';</code></li>
+      <li><span>Starting score</span><em>10</em></li>
+      <li class="cut"><code>SELECT *</code><span>name the columns you need</span><em>−3</em></li>
+      <li class="ok"><span>Final score</span><em>7/10</em></li>
+      <li class="tip"><code>CREATE INDEX idx_orders_status ON orders(status);</code></li>
+    </ol>
+  </div>
+
+  <div class="logic">
+    <div class="explain">
+      <h3>Breaking it on purpose</h3>
+      <p class="from">Network_Lab</p>
+      <p>The test suite stops services while the lab is running and checks that the backups take over.</p>
+    </div>
+    <ol class="trace">
+      <li class="cut"><code>systemctl stop named</code><span>on dns1</span><em>stopped</em></li>
+      <li class="ok"><code>dig @dns2</code><span>the secondary DNS still answers</span><em>pass</em></li>
+      <li class="cut"><code>systemctl stop apache2</code><span>on backend2</span><em>stopped</em></li>
+      <li class="ok"><span>4 requests to the load balancer</span><em>4 of 4 to backend1</em></li>
+    </ol>
+  </div>
+</section>
+
+<section id="database" class="stop" data-packet="SELECT">
+  <header class="head">
+    <code class="call">SELECT * FROM stack;</code>
+    <h2>Stack and education</h2>
+  </header>
+  <div class="tables">
+    <table>
+      <thead><tr><th scope="col">Layer</th><th scope="col">Tools</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Languages</th><td>TypeScript, JavaScript, Python, SQL, Bash</td></tr>
+        <tr><th scope="row">Backend</th><td>Node.js, NestJS, Express, Next.js, Flask, Prisma</td></tr>
+        <tr><th scope="row">Databases</th><td>PostgreSQL, pgvector, MySQL, Oracle, Redis</td></tr>
+        <tr><th scope="row">Frontend</th><td>React, HTML, CSS</td></tr>
+        <tr><th scope="row">Infrastructure and tools</th><td>Linux, Docker, Nginx, Apache, Ansible, Vagrant, GitHub Actions, Git, Vercel, Vitest</td></tr>
+        <tr><th scope="row">Data</th><td>pandas, Plotly Dash, Apache Hop</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th scope="col">Education</th><th scope="col">Detail</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Universidad del Norte</th><td>Systems and Computer Engineering, July 2022 to July 2027</td></tr>
+        <tr><th scope="row">Spanish</th><td>Native</td></tr>
+        <tr><th scope="row">English</th><td>Upper intermediate</td></tr>
+        <tr><th scope="row">French</th><td>Intermediate</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="response" class="stop end" data-packet="200 OK">
+  <header class="head">
+    <code class="call ok">HTTP/1.1 200 OK</code>
+    <h2>Let's talk about a 2027 internship</h2>
+  </header>
+  <div class="cv">
+    <a class="btn" href="cv/CV_Cesar_Roa_English.pdf">Download CV</a>
+    <a class="btn quiet" href="cv/CV_Cesar_Roa_Espanol.pdf" hreflang="es">Versión en español</a>
+  </div>
+  <p class="links"><a href="https://www.linkedin.com/in/cesar-roa-lm672">LinkedIn</a><a href="https://github.com/clrm2911">GitHub</a></p>
+  <p class="foot">César Luis Roa Martínez, Barranquilla, Colombia</p>
+</section>
+
 </main>
-
-<div class="band" id="contact">
-  <div class="wrap contact">
-    <h2>Hiring interns for 2027? Let’s talk.</h2>
-    <p>The fastest way to reach me is a message on LinkedIn.</p>
-    <div class="actions">
-      <a class="btn solid" href="https://www.linkedin.com/in/cesar-roa-lm672">Message me on LinkedIn</a>
-      <a class="btn line" href="https://github.com/clrm2911">See my GitHub</a>
-    </div>
-  </div>
-  <div class="wrap">
-    <footer>
-      <p>Plain HTML and CSS, deployed to GitHub Pages by a GitHub Actions workflow.</p>
-    </footer>
-  </div>
 </div>
 
-<script>
-{
-  const nodes = [
-    ["student", "web app", 20, 20],
-    ["Gemini", "embeddings", 540, 20],
-    ["Next.js API", "JWT · Vercel", 285, 190, "hub"],
-    ["Groq", "LLM", 540, 250],
-    ["PostgreSQL", "pgvector · Neon", 20, 300],
-    ["full-text", "search fallback", 20, 410],
-    ["answers", "with citations", 430, 410],
-    ["study tools", "quizzes, cards", 570, 410]
-  ];
-  const g = document.getElementById("nodes");
-  g.innerHTML = nodes.map(([h, ip, x, y, cls], i) =>
-    `<g class="node ${cls || ""}" transform="translate(${x} ${y})">` +
-    `<rect width="130" height="50" rx="6"/>` +
-    `<text class="host" x="12" y="21">${h}</text>` +
-    `<text class="ip" x="12" y="39">${ip}</text>` +
-    `<circle class="dot" cx="116" cy="14" r="5" style="--i:${i}"/></g>`
-  ).join("");
-}
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
